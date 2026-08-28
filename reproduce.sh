@@ -24,6 +24,9 @@ python audit_new_dataset.py --data dataset_cu_B --n 5 --k 10 || true
 
 echo "== 3/4  every table, figure and number in the paper =="
 mkdir -p paper_assets
+# long-horizon qualitative figures first: they write the diagnostic JSON that the
+# change-magnitude and out-of-gamut macros are generated from
+python make_longhorizon_figure.py --runs runs_loro --out paper_assets
 python make_pipeline_assets.py --runs runs_loro --out paper_assets
 
 echo "== 4/4  the susceptibility-map figure (fig_rho) =="

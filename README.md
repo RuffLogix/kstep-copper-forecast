@@ -45,6 +45,11 @@ run_loro.sh             the exact 10-job training sweep behind Table 1
 ablate_closed_form.py   context / transform-family / extrapolation-order sweep (Table 2)
 diagnose_rho.py         susceptibility-map transfer diagnostic (Section 6)
 make_rho_figure.py      Figure 4
+make_longhorizon_figure.py
+                        Figures 1-2: the forecast followed out to ~t+85 accelerated units,
+                        where the change is visible (over the evaluated K=10 the specimen
+                        moves ~1% of full scale), plus the out-of-gamut diagnostic behind
+                        the long-range crossover
 render_pbr.py           predicted frame -> patina / albedo / normal / roughness / metallic
 run_rendering.py        renders forecasts vs. true futures, FLIP + LPIPS (Table 3)
 backfill_state_mono.py  state-monotonicity verification without retraining

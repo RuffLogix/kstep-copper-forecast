@@ -340,6 +340,20 @@ def write_numbers(R, out, K, rr=None, ab=None):
         add("RhoWithinMin", "%.2f" % min(v["within_specimen_mean"] for v in D.values()))
         add("RhoWithinMax", "%.2f" % max(v["within_specimen_mean"] for v in D.values()))
         add("RhoCrossMax", "%.2f" % max(v["cross_specimen_mean"] for v in D.values()))
+    # long-horizon qualitative figure: how much the specimen actually changes over the range
+    # drawn, and how far the closed-form drift leaves the valid range once it is extrapolated
+    ld = os.path.join("runs_loro", "longhorizon_diag.json")
+    if os.path.exists(ld):
+        D = json.load(open(ld))
+        kk, mx = str(D["K_evaluated"]), str(max(D["horizons"]))
+        add("LongMax", mx)
+        for d, v in D["directions"].items():
+            ph = v["per_horizon"]
+            add("LongChangeK%s" % d, "%.1f" % (100 * ph[kk]["change"]))
+            add("LongChangeMax%s" % d, "%.1f" % (100 * ph[mx]["change"]))
+            add("GamutMax%s" % d, "%.0f" % (100 * ph[mx]["clip"]))
+            add("LongMaeClosed%s" % d, "%.3f" % ph[mx]["mae_closed"])
+            add("LongMaeLearned%s" % d, "%.3f" % ph[mx]["mae_learned"])
     if ab:
         ctx = ab["context"]; ns = sorted(ctx, key=int)
         add("CtxMin", ns[0]); add("CtxMax", ns[-1])
@@ -440,10 +454,10 @@ def main():
     K = 0 if _a is None else len(_a)
     print("loaded %d runs, K=%d" % (len(R), K))
     table_generalise(R, args.out)
-    for nm, fn in [("horizon", lambda: fig_horizon(R, args.out)),
-                   ("forecast", lambda: fig_forecast(args.runs, args.out, "A")),
-                   ("forecastB", lambda: fig_forecast(args.runs, args.out, "B",
-                                                      suffix="_b"))]:
+    # fig_forecast / fig_forecast_b are produced by make_longhorizon_figure.py instead: over the
+    # evaluated K=10 the specimen changes by ~1% of full scale, which is measurable but not
+    # visible in print, so the qualitative figure follows the same window out to ~t+85.
+    for nm, fn in [("horizon", lambda: fig_horizon(R, args.out))]:
         try:
             fn(); print("  figure ok: %s" % nm)
         except Exception as e:

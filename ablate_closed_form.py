@@ -61,7 +61,9 @@ def fit_transforms(ctx, family):
     return torch.stack(Ms, 0)
 
 
-def forecast(ctx, k, family, order):
+def forecast(ctx, k, family, order, clamp=True):
+    """clamp=False returns the raw extrapolation, so a caller can measure how far the linear
+    drift leaves the valid range before clamping hides it. Every evaluation uses clamp=True."""
     n, C, H, W = ctx.shape
     Ms = fit_transforms(ctx, family)                            # [n,C,C+1]
     idx = torch.arange(n, dtype=torch.float64)
@@ -85,7 +87,8 @@ def forecast(ctx, k, family, order):
             Mj = (tq @ coef).reshape(C, C + 1)
         y = last + ((Mj - base) @ lastX)
         preds.append(y.reshape(C, H, W))
-    return torch.stack(preds, 0).clamp(0, 1).float()
+    out = torch.stack(preds, 0)
+    return (out.clamp(0, 1) if clamp else out).float()
 
 
 def evaluate(ds, k, family, order, mask_thr, limit):
