@@ -1,0 +1,93 @@
+{
+ "size": 256,
+ "gray": false,
+ "n": 5,
+ "k": 5,
+ "stride": 10,
+ "unit_div": 100,
+ "bin_div": 60,
+ "frames_per_clip": 1000,
+ "mask_thr": 0.02,
+ "dropped_duplicates": [
+  {
+   "video": "Brass_15ppm_30min - Trim.mp4",
+   "contained_in": "Brass_15ppm_30min.mp4",
+   "evidence": {
+    "base": 0.001377080800011754,
+    "median_match_dist": 0.005153441336005926,
+    "frac_close": 1.0,
+    "monotone_frac": 0.8818565400843882,
+    "matched_range": [
+     1,
+     216
+    ],
+    "n_frames_a": 361
+   }
+  }
+ ],
+ "clips": [
+  {
+   "video": "Cu_15ppm_10min.mp4",
+   "clip": "rec02",
+   "split": "train",
+   "frames": 492,
+   "windows": 402,
+   "independent_windows": 5,
+   "stride": 10,
+   "seconds_per_unit": 6.104674796747967
+  },
+  {
+   "video": "Cu_15ppm_10min.mp4",
+   "clip": "rec02",
+   "split": "val",
+   "frames": 246,
+   "windows": 156,
+   "independent_windows": 2,
+   "stride": 10,
+   "seconds_per_unit": 6.104674796747967
+  },
+  {
+   "video": "Cu_15ppm_10min.mp4",
+   "clip": "rec02",
+   "split": "test",
+   "frames": 212,
+   "windows": 122,
+   "independent_windows": 2,
+   "stride": 10,
+   "seconds_per_unit": 6.104674796747967
+  },
+  {
+   "video": "October 14, 2025.mp4",
+   "clip": "rec03",
+   "split": "train",
+   "frames": 492,
+   "windows": 402,
+   "independent_windows": 5,
+   "stride": 10,
+   "seconds_per_unit": 4.9019308943089435
+  },
+  {
+   "video": "October 14, 2025.mp4",
+   "clip": "rec03",
+   "split": "val",
+   "frames": 246,
+   "windows": 156,
+   "independent_windows": 2,
+   "stride": 10,
+   "seconds_per_unit": 4.9019308943089435
+  },
+  {
+   "video": "October 14, 2025.mp4",
+   "clip": "rec03",
+   "split": "test",
+   "frames": 212,
+   "windows": 122,
+   "independent_windows": 2,
+   "stride": 10,
+   "seconds_per_unit": 4.9019308943089435
+  }
+ ],
+ "note": "one step = 1 accelerated unit = 1/100 of a recording's aging trajectory; NOT calendar time",
+ "mask_thr_calibrated": 0.002,
+ "mask_thr_note": "0.002 = 7-22x the measured per-recording noise sigma; selects 48-85% of the cropped specimen as foreground. The 0.02 inherited from motion benchmarks selects <1.5% of pixels on this data."
+}

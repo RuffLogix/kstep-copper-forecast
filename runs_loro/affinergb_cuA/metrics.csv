@@ -1,0 +1,1 @@
+epoch,train_loss,tf_prob,val_mse,val_mse_fg,val_ssim,sec

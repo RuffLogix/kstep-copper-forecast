@@ -1,0 +1,14 @@
+{
+ "A": {
+  "within_specimen_mean": 0.8454319884894778,
+  "cross_specimen_mean": 0.3358575889021195,
+  "n_within": 28,
+  "n_across": 64
+ },
+ "B": {
+  "within_specimen_mean": 0.6275582295935767,
+  "cross_specimen_mean": 0.33799168830971055,
+  "n_within": 28,
+  "n_across": 64
+ }
+}

@@ -1,0 +1,9 @@
+# Tested with Python 3.8. Exact newer versions also work; nothing here is version-sensitive.
+torch>=1.13
+numpy>=1.21
+Pillow>=9.0
+matplotlib>=3.5
+
+# optional: perceptual metrics for the rendering evaluation (run_rendering.py).
+# Without it, LPIPS columns are reported as NaN and everything else still runs.
+# lpips>=0.1.4
