@@ -1,8 +1,17 @@
 # What Will This Copper Look Like Later?
 
 Code, data, splits and run artefacts for the paper *"What Will This Copper Look Like Later?
-Forecasting Surface Appearance and Rendering It as a PBR Material"* (anonymous submission,
-under double-blind review).
+Forecasting Surface Appearance and Rendering It as a PBR Material"*.
+
+Teejuta Sriwaranon<sup>1</sup>, Borworntat Dendumrongkul<sup>1</sup>, Tanapat Chamted<sup>2</sup>,
+Pizzanu Kanongchaiyos<sup>1,\*</sup>
+
+<sup>1</sup> Department of Computer Engineering, Faculty of Engineering, Chulalongkorn University,
+Bangkok, Thailand
+<sup>2</sup> Faculty of Information Technology, King Mongkut's Institute of Technology Ladkrabang,
+Bangkok, Thailand
+
+<sup>\*</sup> Corresponding author: pizzanu@cp.eng.chula.ac.th
 
 The pipeline takes a short fixed-camera observation of a real copper specimen, forecasts its
 appearance K accelerated units ahead, and converts the forecast into standard
@@ -70,7 +79,7 @@ unit* (a fixed fraction of a recording's aging trajectory), never calendar time.
 `data/diagnostics.json` records the per-recording noise calibration behind the foreground
 threshold used by every metric.
 
-## Notes for reviewers
+## Notes
 
 * All numbers in the paper derive from `runs_loro/` via `make_pipeline_assets.py`; the mapping
   from artefact to table is one function per table in that file.
@@ -78,4 +87,4 @@ threshold used by every metric.
   be re-run without retraining.
 * Training is deterministic up to hardware (seed 0 throughout, see `run_loro.sh`).
 
-License will be added after the double-blind review period.
+Released under the MIT License; see `LICENSE`.
